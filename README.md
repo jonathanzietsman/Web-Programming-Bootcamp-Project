@@ -1,65 +1,305 @@
-# IT Helpdesk & Asset Ticketing System
+# 🖥️ IT Helpdesk & Asset Ticketing System
 
-A full-stack enterprise web application built with Django designed to streamline internal company IT requests. The platform allows employees to report technical issues while empowering the IT department to track, assign, and resolve tickets efficiently.
-
----
-
-## 📋 Phase 1: Use Case Document
-
-### 1. Purpose & Real-World Value
-In any modern enterprise, technical downtime costs money. When hardware fails or software glitches occur, employees need a reliable, centralized system to report issues rather than sending unorganized emails or chat messages. 
-
-This system provides a structured workflow to ensure that technical problems are logged, prioritized, and assigned to the correct IT personnel, minimizing business disruption and keeping a clear audit trail of resolutions.
-
-### 2. User Roles & Functionality
-
-The system operates with two core enterprise roles, utilizing Django's built-in authentication and group permissions.
-
-#### 👤 Role 1: Employee (Standard User)
-* **Goal:** Report technical difficulties and monitor their resolution progress.
-* **Core Capabilities:**
-  * Register and securely log into the system.
-  * View a personal dashboard displaying their submitted tickets and their current status (*Open*, *In Progress*, *Resolved*).
-  * Create a new ticket by specifying a category (Hardware, Software, Network, Access), urgency level (Low, Medium, High, Critical), title, and detailed description.
-  * Add comments or updates to an existing ticket they own.
-
-#### 🛠️ Role 2: IT Technician (Admin / Staff User)
-* **Goal:** Manage the enterprise queue, troubleshoot issues, and maintain system health.
-* **Core Capabilities:**
-  * Log into the secure administrative staff dashboard.
-  * View a master queue of all submitted tickets across the entire organization.
-  * Filter and sort tickets by urgency, category, or status.
-  * Assign tickets to themselves or delegate them to other technicians.
-  * Update ticket statuses as work progresses.
-  * Add internal resolution notes before closing a ticket.
+A full-stack enterprise web application built with **Django** to streamline internal company IT support requests. The platform enables employees to report technical issues while empowering IT technicians to track, assign, prioritize, and resolve tickets efficiently.
 
 ---
 
-## 🏗️ Phase 2: High-Level Tech Design
+# 📖 Table of Contents
 
-### 1. System Architecture (The Skeleton)
-The project follows Django’s Model-View-Template (MVT) architecture pattern. The backend handles data validation, role-based access control (RBAC), and database queries, while the frontend renders responsive interfaces using semantic HTML and custom CSS.
+- [Project Overview](#project-overview)
+- [Purpose & Real-World Value](#purpose--real-world-value)
+- [Technology Stack](#technology-stack)
+- [User Roles](#user-roles)
+- [System Architecture](#system-architecture)
+- [Database Design](#database-design)
+- [URL Routing](#url-routing)
+- [Security & Access Control](#security--access-control)
+- [Implementation Progress](#implementation-progress)
+- [User Guide](#user-guide)
 
-```text
-[ Browser / Client ] 
-        │
-        ▼ (HTTP Requests)
-┌────────────────────────────────────────────────────────┐
-│ Django Web Framework                                   │
-│                                                        │
-│  ┌──────────────┐      ┌──────────────┐                │
-│  │    URLs      │ ───> │    Views     │                │
-│  └──────────────┘      └──────┬───────┘                │
-│                               │                        │
-│                               ▼                        │
-│               ┌───────────────────────────────┐        │
-│               │   Role & Context Processing   │        │
-│               └───────┬───────────────┬───────┘        │
-│                       │               │                │
-│                       ▼               ▼                │
-│            ┌─────────────┐       ┌─────────────┐       │
-│            │   Models    │       │  Templates  │       │
-│            └──────┬──────┘       └─────────────┘       │
-└───────────────────┼────────────────────────────────────┘
-                    ▼
-          [ Database (SQLite/PostgreSQL) ]
+---
+
+# 📋 Project Overview
+
+Modern businesses rely heavily on technology. When hardware fails, software crashes, or employees lose access to company systems, productivity suffers.
+
+This application provides a centralized IT helpdesk where employees can report issues while IT technicians manage, prioritize, and resolve requests through a structured workflow.
+
+The system maintains a complete audit trail of every ticket from creation to resolution.
+
+---
+
+# 🎯 Purpose & Real-World Value
+
+Instead of relying on scattered emails, phone calls, or instant messages, organizations can use this platform to:
+
+- Submit IT support requests
+- Track ticket progress
+- Prioritize critical issues
+- Assign technicians
+- Maintain a history of all support requests
+- Improve response times
+- Reduce business downtime
+
+---
+
+# 💻 Technology Stack
+
+## Backend
+
+- Python 3
+- Django
+- Django ORM
+
+## Frontend
+
+- HTML5
+- CSS3
+- Django Templates (MVT)
+
+## Database
+
+- SQLite (Development)
+- PostgreSQL (Production)
+
+## Authentication & Security
+
+- Django Authentication
+- Django Groups & Permissions
+- Role-Based Access Control (RBAC)
+- Session Authentication
+
+## Development Tools
+
+- Git
+- GitHub
+- Visual Studio Code
+- Virtual Environment (venv)
+
+---
+
+# 👥 User Roles
+
+## 👤 Employee (Standard User)
+
+### Goal
+
+Report technical issues and monitor their progress.
+
+### Capabilities
+
+- Register and log into the system
+- View a personal dashboard
+- Create new support tickets
+- Select:
+  - Hardware
+  - Software
+  - Network
+  - Access
+- Choose urgency:
+  - Low
+  - Medium
+  - High
+  - Critical
+- Add comments to existing tickets
+- Track ticket status
+
+Ticket statuses include:
+
+- Open
+- In Progress
+- Resolved
+
+---
+
+## 🛠️ IT Technician (Staff User)
+
+### Goal
+
+Manage and resolve all company IT requests.
+
+### Capabilities
+
+- Access the staff dashboard
+- View all submitted tickets
+- Filter by:
+  - Status
+  - Category
+  - Urgency
+- Assign tickets
+- Update ticket status
+- Add internal resolution notes
+- Close completed tickets
+
+---
+
+# 🏗️ System Architecture
+
+The application follows Django's **Model-View-Template (MVT)** architecture.
+
+```
+Browser
+   │
+   ▼
+HTTP Request
+   │
+   ▼
+┌──────────────────────────────┐
+│          Django              │
+│                              │
+│  URLs → Views → Models       │
+│            │                 │
+│            ▼                 │
+│       Templates              │
+└────────────┬─────────────────┘
+             │
+             ▼
+      SQLite / PostgreSQL
+```
+
+---
+
+# 🗄️ Database Design
+
+## User Model
+
+Uses Django's built-in authentication system.
+
+### Responsibilities
+
+- Authentication
+- Authorization
+- Sessions
+- Group Permissions
+
+Staff members are identified using Django's `is_staff` property.
+
+---
+
+## Ticket Model
+
+| Field | Type | Description |
+|---------|------|-------------|
+| id | UUID / AutoField | Primary Key |
+| title | CharField | Ticket title |
+| description | TextField | Detailed issue description |
+| category | ChoiceField | Hardware, Software, Network, Access |
+| urgency | ChoiceField | Low, Medium, High, Critical |
+| status | ChoiceField | Open, In Progress, Resolved |
+| created_by | ForeignKey(User) | Employee who submitted the ticket |
+| assigned_to | ForeignKey(User) | Assigned technician |
+| created_at | DateTime | Creation timestamp |
+| updated_at | DateTime | Last modification timestamp |
+
+---
+
+# 🌐 URL Routing
+
+| URL | Access | Description |
+|-----|--------|-------------|
+| `/login/` | Anonymous | User login |
+| `/logout/` | Authenticated | Logout |
+| `/dashboard/` | Employee | Employee dashboard |
+| `/ticket/new/` | Employee | Create ticket |
+| `/ticket/<id>/` | Employee & Staff | View ticket |
+| `/staff/queue/` | Staff Only | Master ticket queue |
+| `/staff/ticket/<id>/edit/` | Staff Only | Update ticket |
+
+---
+
+# 🔒 Security & Access Control
+
+## Authentication
+
+- Django Authentication
+- Session-based login
+- Secure logout
+
+## Authorization
+
+- Role-Based Access Control (RBAC)
+- Django Groups
+- Staff-only views
+- Ownership validation
+
+## View Protection
+
+Protected using:
+
+- `@login_required`
+- `@user_passes_test`
+- `UserPassesTestMixin`
+
+Employees cannot:
+
+- View other users' tickets
+- Access the IT queue
+- Modify technician-only fields
+
+---
+
+# 🚀 Implementation Progress
+
+## Project Setup
+
+- [ ] Initialize Django project
+- [ ] Configure applications
+- [ ] Configure settings
+
+## Authentication
+
+- [ ] Login
+- [ ] Logout
+- [ ] User Roles
+- [ ] Groups & Permissions
+
+## Database
+
+- [ ] Create Ticket model
+- [ ] Run migrations
+
+## Backend
+
+- [ ] Views
+- [ ] Forms
+- [ ] Validation
+
+## Frontend
+
+- [ ] Dashboard
+- [ ] Ticket Form
+- [ ] Staff Queue
+- [ ] Ticket Details
+
+## Testing
+
+- [ ] Authentication testing
+- [ ] Role isolation
+- [ ] CRUD testing
+
+## Deployment
+
+- [ ] Deploy application
+- [ ] Record walkthrough video
+
+---
+
+# 📚 User Guide
+
+*To be completed after implementation.*
+
+The final version of this README will include:
+
+- Installation
+- Configuration
+- Running locally
+- Creating users
+- Creating staff accounts
+- Screenshots
+- Deployment instructions
+
+---
+
+# 📄 License
+
+This project is intended for educational and portfolio purposes.
