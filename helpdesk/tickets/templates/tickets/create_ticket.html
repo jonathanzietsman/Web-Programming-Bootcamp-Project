@@ -1,0 +1,11 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<h2>Submit a Support Ticket</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Ticket</button>
+</form>
+<p><a href="{% url 'employee_dashboard' %}">Back to Dashboard</a></p>
+{% endblock %}

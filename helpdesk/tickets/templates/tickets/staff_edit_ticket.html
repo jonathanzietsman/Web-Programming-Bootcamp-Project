@@ -1,0 +1,85 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Manage Ticket #{{ ticket.id }}</h2>
+    <a href="{% url 'staff_queue' %}" class="btn btn-outline-secondary btn-sm">Back to Queue</a>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Status Update Form -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white fw-bold">Ticket Control Panel</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" name="update_ticket" class="btn btn-success w-100 mt-2">Save Ticket Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="fw-bold">Requester Info</h6>
+                <p class="mb-1"><strong>Name:</strong> {{ ticket.created_by.get_full_name|default:ticket.created_by.username }}</p>
+                <p class="mb-0"><strong>Email:</strong> {{ ticket.created_by.email|default:"N/A" }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Issue Details & Discussion -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="fw-bold">{{ ticket.title }}</h4>
+                <p class="text-muted fs-7">Category: <strong>{{ ticket.category }}</strong> | Urgency: <strong>{{ ticket.urgency }}</strong></p>
+                <hr>
+                <p>{{ ticket.description }}</p>
+            </div>
+        </div>
+
+        <!-- Comments & Internal Notes -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold">Discussion & Notes</div>
+            <div class="card-body">
+                {% for c in comments %}
+                <div class="p-3 mb-3 rounded border {% if c.is_internal %}bg-warning-subtle border-warning{% else %}bg-light{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <div>
+                            <strong>{{ c.author.username }}</strong>
+                            {% if c.is_internal %}
+                            <span class="badge bg-warning text-dark ms-2"><i class="bi bi-lock-fill"></i> Internal Note</span>
+                            {% endif %}
+                        </div>
+                        <span class="text-muted fs-7">{{ c.created_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    <p class="mb-0 text-secondary">{{ c.comment }}</p>
+                </div>
+                {% empty %}
+                <p class="text-muted text-center my-3">No comments yet.</p>
+                {% endfor %}
+
+                <hr>
+
+                <!-- Technician Add Comment Form -->
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Add Note / Reply</label>
+                        {{ comment_form.comment }}
+                    </div>
+                    <div class="form-check mb-3">
+                        {{ comment_form.is_internal }}
+                        <label class="form-check-label text-muted small" for="{{ comment_form.is_internal.id_for_label }}">
+                            Mark as Internal Note (visible to technicians only)
+                        </label>
+                    </div>
+                    <button type="submit" name="add_comment" class="btn btn-primary btn-sm">Post Response</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
