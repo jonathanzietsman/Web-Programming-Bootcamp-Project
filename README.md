@@ -48,7 +48,7 @@ Report technical problems and monitor their progress.
 - Register and securely log in
 - View a personal dashboard
 - Submit new IT support tickets
-- Select:
+- Select categories:
   - Hardware
   - Software
   - Network
@@ -59,13 +59,7 @@ Report technical problems and monitor their progress.
   - High
   - Critical
 - Add comments to tickets they created
-- Monitor ticket status
-
-Ticket statuses:
-
-- Open
-- In Progress
-- Resolved
+- Monitor ticket status (Open, In Progress, Resolved)
 
 ---
 
@@ -78,15 +72,12 @@ Manage and resolve all company IT requests.
 **Capabilities**
 
 - Log into the staff dashboard
-- View all submitted tickets
-- Filter tickets by:
-  - Category
-  - Status
-  - Urgency
-- Assign tickets
-- Update ticket status
-- Add internal resolution notes
-- Close completed tickets
+- View all submitted tickets with real-time KPI metrics
+- Filter tickets by Category, Status, and Urgency
+- Assign tickets to IT staff members
+- Update ticket status and urgency levels
+- Add internal resolution notes invisible to standard users
+- Resolve and close completed tickets
 
 ---
 
@@ -95,24 +86,19 @@ Manage and resolve all company IT requests.
 ## Technology Stack
 
 ### Backend
-
-- Python
-- Django
+- Python 3.x
+- Django Framework
 
 ### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
+- HTML5 & CSS3
+- Bootstrap 5 & Bootstrap Icons
 - Django Templates
 
 ### Database
-
-- SQLite
+- SQLite3
 
 ### Authentication & Authorization
-
-- Django Authentication
+- Django Authentication Engine
 - Django Groups & Permissions
 - Role-Based Access Control (RBAC)
 
@@ -121,175 +107,3 @@ Manage and resolve all company IT requests.
 ## System Architecture
 
 The application follows Django's **Model-View-Template (MVT)** architecture.
-
-```
-Browser
-    │
-    ▼
-HTTP Request
-    │
-    ▼
-┌──────────────────────────────────────┐
-│              Django                  │
-│                                      │
-│ URLs → Views → Models                │
-│           │                          │
-│           ▼                          │
-│      Templates                       │
-└───────────┬──────────────────────────┘
-            │
-            ▼
-         SQLite
-```
-
----
-
-## Database Design
-
-### User
-
-The project uses Django's built-in User model.
-
-Responsibilities:
-
-- Authentication
-- Authorization
-- Session Management
-- Role Identification using Groups and `is_staff`
-
----
-
-### Ticket
-
-| Field | Type | Description |
-|------|------|-------------|
-| id | AutoField | Primary Key |
-| title | CharField | Short summary of the issue |
-| description | TextField | Detailed explanation |
-| category | ChoiceField | Hardware, Software, Network, Access |
-| urgency | ChoiceField | Low, Medium, High, Critical |
-| status | ChoiceField | Open, In Progress, Resolved |
-| created_by | ForeignKey(User) | Employee who submitted the ticket |
-| assigned_to | ForeignKey(User) | Assigned technician |
-| created_at | DateTime | Date created |
-| updated_at | DateTime | Last modified |
-
----
-
-## URL Routing Strategy
-
-| URL | Access | Description |
-|-----|--------|-------------|
-| `/login/` | Anonymous | User login |
-| `/logout/` | Authenticated | Logout |
-| `/dashboard/` | Employee | Employee dashboard |
-| `/ticket/new/` | Employee | Create ticket |
-| `/ticket/<id>/` | Employee & Staff | View ticket |
-| `/staff/queue/` | IT Technician | View all tickets |
-| `/staff/ticket/<id>/edit/` | IT Technician | Edit ticket |
-
----
-
-## Security & Access Control
-
-### Authentication
-
-- Django Authentication
-- Session-based login
-
-### Authorization
-
-- Django Groups
-- Role-Based Access Control
-
-### View Protection
-
-Protected using:
-
-- `@login_required`
-- `@user_passes_test`
-- `UserPassesTestMixin`
-
-Standard employees cannot:
-
-- View tickets belonging to other users
-- Access the staff dashboard
-- Edit technician-only information
-
----
-
-# 🚀 Implementation Progress
-
-## Project Setup
-
-- [ ] Create Django project
-- [ ] Create application
-- [ ] Configure settings
-
-## Authentication
-
-- [ ] User registration
-- [ ] Login
-- [ ] Logout
-- [ ] Groups & Permissions
-
-## Database
-
-- [ ] Create Ticket model
-- [ ] Run migrations
-
-## Backend
-
-- [ ] Models
-- [ ] Forms
-- [ ] Views
-- [ ] Validation
-
-## Frontend
-
-- [ ] Employee Dashboard
-- [ ] Staff Dashboard
-- [ ] Ticket Details
-- [ ] Ticket Creation Form
-
-## Testing
-
-- [ ] Authentication
-- [ ] Authorization
-- [ ] CRUD Operations
-- [ ] Role Isolation
-
-## Deployment
-
-- [ ] Deploy application
-- [ ] Record demonstration video
-
----
-
-# 📚 User Guide
-
-*To be completed after implementation.*
-
-The completed guide will explain how each role uses the system.
-
-### Employee
-
-- Register
-- Log in
-- Submit a ticket
-- Track ticket progress
-- Add comments
-
-### IT Technician
-
-- Log in
-- View all tickets
-- Assign tickets
-- Update status
-- Close tickets
-
----
-
-# 📄 License
-
-This project has been developed for educational and portfolio purposes.
