@@ -106,24 +106,11 @@ Manage and resolve all company IT requests.
 
 ## System Architecture
 
-The application follows Django's **Model-View-Template (MVT)** architecture.
-Browser
-│
-▼
-HTTP Request
-│
-▼
-┌──────────────────────────────────────┐
-│              Django                  │
-│                                      │
-│ URLs → Views → Models                │
-│            │                         │
-│            ▼                         │
-│         Templates                    │
-└───────────┬──────────────────────────┘
-│
-▼
-SQLite
+The application follows Django's **Model-View-Template (MVT)** architecture:
+
+* **Browser** makes an **HTTP Request**
+* **Django Application** processes routing and logic: **URLs → Views → Models** (interacting with **SQLite Database**) and rendering **Templates** back to the user.
+
 ---
 
 ## Database Design
